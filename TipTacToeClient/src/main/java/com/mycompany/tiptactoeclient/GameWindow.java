@@ -291,7 +291,17 @@ public class GameWindow extends JFrame implements Runnable {
             // see if the server has marked the game as finished already
             String state = proxy.getGameState(gameId);
             if (isGameOver(state)) {
-                SwingUtilities.invokeLater(() -> showResult(state));
+                String finalBoard = proxy.getBoard(gameId);
+                
+                if(finalBoard == null||finalBoard.isBlank()||finalBoard.startsWith("ERROR")){continue;}
+                
+                String[] finalRows = finalBoard.trim().split("\\R");
+                
+                SwingUtilities.invokeLater(() -> {
+                drawBoard(finalRows);
+                moveCount = finalRows.length;
+                showResult(state);
+                });
                 return;
             }
 

@@ -124,6 +124,8 @@ public class RegisterFrame extends JFrame {
                     );
 
                     // Main menu will open here later
+                    new MainFrame(client,userId,username).setVisible(true);
+                    dispose();
 
                 } else {
                     JOptionPane.showMessageDialog(

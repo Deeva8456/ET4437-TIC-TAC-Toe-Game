@@ -84,6 +84,12 @@ public class MainFrame extends JFrame {
         refreshButton.addActionListener(e -> refreshGames());
         createButton.addActionListener(e -> createGame());
         joinButton.addActionListener(e -> joinGame());
+        scoresButton.addActionListener(e -> {
+            new ScoreFrame(username).setVisible(true);
+        });
+        leaderboardButton.addActionListener(e -> {
+            new LeaderboardFrame().setVisible(true);
+        });
         refreshGames();
 
         Timer cleanupTimer = new Timer(15000, e -> refreshGames());
@@ -156,7 +162,7 @@ public class MainFrame extends JFrame {
                 try {
                     int gameId = get();
 
-                    JOptionPane.showMessageDialog(MainFrame.this, "Game created succesfully!\nGame Id: " + gameId);
+                    new GameWindow(gameId, userId, 1);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(MainFrame.this, "Could not create game:" + e.getMessage(), "error", JOptionPane.ERROR_MESSAGE);
                 } finally {
@@ -205,8 +211,7 @@ public class MainFrame extends JFrame {
                 try {
                     get();
 
-                    JOptionPane.showMessageDialog(MainFrame.this,
-                            "succesfully joined game: " + gameId);
+                    new GameWindow(gameId, userId, 2);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(MainFrame.this, e.getCause() != null ? e.getCause().getMessage() : e.getMessage(),
                             "error", JOptionPane.ERROR_MESSAGE);
@@ -219,27 +224,6 @@ public class MainFrame extends JFrame {
         };
         worker.execute();
 
-    }
-
-    public static void main(String[] args) {
-
-        WebServiceClient client = new WebServiceClient();
-
-        int userId = client.login("testuser", "testpassword");
-
-        if (userId <= 0) {
-            System.out.println("Login failed.");
-            return;
-        }
-
-        SwingUtilities.invokeLater(() -> {
-
-            MainFrame frame = new MainFrame(
-                    client, userId, "testuser"
-            );
-
-            frame.setVisible(true);
-        });
     }
 
 }

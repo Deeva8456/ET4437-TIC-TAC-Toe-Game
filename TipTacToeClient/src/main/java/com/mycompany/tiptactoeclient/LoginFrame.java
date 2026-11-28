@@ -98,6 +98,9 @@ public class LoginFrame extends JFrame {
             );
 
             // We will open the Main Menu here later
+            
+            new MainFrame (client,userId,username).setVisible(true);
+            dispose();
 
         } else if (userId == 0) {
 

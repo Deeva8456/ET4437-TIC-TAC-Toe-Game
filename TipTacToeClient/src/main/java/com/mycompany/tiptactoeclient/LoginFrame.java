@@ -1,4 +1,4 @@
-
+    
 package com.mycompany.tiptactoeclient;
 
 import javax.swing.*;
@@ -6,7 +6,13 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class LoginFrame extends JFrame {
-
+// Theme colours
+private static final Color BACKGROUND = Color.decode("#1E2430");
+private static final Color X_COLOR = Color.decode("#4FC3F7");
+private static final Color O_COLOR = Color.decode("#FF8A65");
+private static final Color BACKGROUND_CELL = Color.decode("#2B3242");
+private static final Color DIMMED_CELL = Color.decode("#3C465C");
+private static final Color TEXT = Color.decode("#E2E8F0");
     // Text fields for the user's login details
     private JTextField usernameField;
     private JPasswordField passwordField;
@@ -21,6 +27,7 @@ public class LoginFrame extends JFrame {
 
         // Create the main panel
         JPanel panel = new JPanel(new BorderLayout(10, 20));
+        panel.setBackground(BACKGROUND);
         panel.setBorder(new EmptyBorder(20, 30, 20, 30));
 
         // Create heading
@@ -29,24 +36,37 @@ public class LoginFrame extends JFrame {
             SwingConstants.CENTER
         );
         title.setFont(new Font("Arial", Font.BOLD, 22));
+        title.setForeground(X_COLOR);
 
         // Create form panel
         JPanel formPanel = new JPanel(
             new GridLayout(3, 2, 10, 10)
         );
-
+        formPanel.setBackground(BACKGROUND);
+        formPanel.setBorder(new EmptyBorder(10, 5, 10, 5));
         // Username
         JLabel usernameLabel = new JLabel("Username:");
         usernameField = new JTextField();
+        usernameField.setBackground(BACKGROUND_CELL);
+        usernameField.setForeground(TEXT);
+        usernameField.setCaretColor(TEXT);
+        usernameLabel.setForeground(TEXT);
+        usernameLabel.setFont(new Font("Arial", Font.BOLD, 14));
 
         // Password
         JLabel passwordLabel = new JLabel("Password:");
         passwordField = new JPasswordField();
-
+        passwordField.setBackground(BACKGROUND_CELL);
+        passwordField.setForeground(TEXT);
+        passwordField.setCaretColor(TEXT);
+        passwordLabel.setForeground(TEXT);
+        passwordLabel.setFont(new Font("Arial", Font.BOLD, 14));
         // Buttons
-        JButton loginButton = new JButton("Login");
-        JButton backButton = new JButton("Back");
+       JButton loginButton = new JButton("Login");
+         styleButton(loginButton, X_COLOR);
 
+    JButton backButton = new JButton("Back");
+    styleButton(backButton, O_COLOR);
         // Add components to form
         formPanel.add(usernameLabel);
         formPanel.add(usernameField);
@@ -127,10 +147,6 @@ public class LoginFrame extends JFrame {
     }
 }
 
-           
-
-                
-
             java.util.Arrays.fill(password, '\0');
         });
 
@@ -140,4 +156,14 @@ public class LoginFrame extends JFrame {
             dispose();
         });
     }
+     // Reusable button styling method
+    private void styleButton(JButton button, Color buttonColor) {
+        button.setBackground(buttonColor);
+        button.setForeground(BACKGROUND);
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
+
+
 }

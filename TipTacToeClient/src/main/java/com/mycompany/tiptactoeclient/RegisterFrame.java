@@ -196,6 +196,7 @@ formPanel.add(passwordField);
             new WelcomeFrame().setVisible(true);
             dispose();
         });
+    }
         // Reusable button styling method
 private void styleButton(JButton button, Color buttonColor) {
     button.setBackground(buttonColor);
@@ -204,5 +205,5 @@ private void styleButton(JButton button, Color buttonColor) {
     button.setFocusPainted(false);
     button.setCursor(new Cursor(Cursor.HAND_CURSOR));
 }
-    }
+    
 }

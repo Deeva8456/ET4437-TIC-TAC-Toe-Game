@@ -7,7 +7,13 @@ import java.awt.*;
 import java.util.Arrays;
 
 public class RegisterFrame extends JFrame {
-
+// Theme colours
+private static final Color BACKGROUND = Color.decode("#1E2430");
+private static final Color X_COLOR = Color.decode("#4FC3F7");
+private static final Color O_COLOR = Color.decode("#FF8A65");
+private static final Color BACKGROUND_CELL = Color.decode("#2B3242");
+private static final Color DIMMED_CELL = Color.decode("#3C465C");
+private static final Color TEXT = Color.decode("#E2E8F0");
     // Fields for user information
     private JTextField firstNameField;
     private JTextField surnameField;
@@ -24,6 +30,7 @@ public class RegisterFrame extends JFrame {
 
         // Create the main panel
         JPanel panel = new JPanel(new BorderLayout(10, 20));
+        panel.setBackground(BACKGROUND);
         panel.setBorder(new EmptyBorder(20, 30, 20, 30));
 
         // Create heading
@@ -32,34 +39,63 @@ public class RegisterFrame extends JFrame {
             SwingConstants.CENTER
         );
         title.setFont(new Font("Arial", Font.BOLD, 22));
-
+    title.setForeground(X_COLOR);
         // Create the registration form
         JPanel formPanel = new JPanel(
             new GridLayout(5, 2, 10, 10)
         );
-
+        formPanel.setBackground(BACKGROUND);
+        formPanel.setBorder(new EmptyBorder(10, 5, 10, 5));
         // Create input fields
         firstNameField = new JTextField();
         surnameField = new JTextField();
         usernameField = new JTextField();
         passwordField = new JPasswordField();
+        firstNameField.setBackground(BACKGROUND_CELL);
+        firstNameField.setForeground(TEXT);
+        firstNameField.setCaretColor(TEXT);
+    
+        surnameField.setBackground(BACKGROUND_CELL);
+        surnameField.setForeground(TEXT);
+        surnameField.setCaretColor(TEXT);
 
+        usernameField.setBackground(BACKGROUND_CELL);
+        usernameField.setForeground(TEXT);
+        usernameField.setCaretColor(TEXT);
+        
+        passwordField.setBackground(BACKGROUND_CELL);
+        passwordField.setForeground(TEXT);
+        passwordField.setCaretColor(TEXT);
         // Create buttons
         JButton registerButton = new JButton("Register");
+        styleButton(registerButton, X_COLOR);
+
         JButton backButton = new JButton("Back");
+        styleButton(backButton, O_COLOR);
+      // Add labels and fields
+        JLabel firstNameLabel = new JLabel("First Name:");
+        JLabel surnameLabel = new JLabel("Surname:");
+        JLabel usernameLabel = new JLabel("Username:");
+        JLabel passwordLabel = new JLabel("Password:");
 
-        // Add labels and fields
-        formPanel.add(new JLabel("First Name:"));
-        formPanel.add(firstNameField);
+        JLabel[] labels = {firstNameLabel, surnameLabel, usernameLabel, passwordLabel};
 
-        formPanel.add(new JLabel("Surname:"));
-        formPanel.add(surnameField);
+for (JLabel label : labels) {
+    label.setForeground(TEXT);
+    label.setFont(new Font("Arial", Font.BOLD, 14));
+}
 
-        formPanel.add(new JLabel("Username:"));
-        formPanel.add(usernameField);
+formPanel.add(firstNameLabel);
+formPanel.add(firstNameField);
 
-        formPanel.add(new JLabel("Password:"));
-        formPanel.add(passwordField);
+formPanel.add(surnameLabel);
+formPanel.add(surnameField);
+
+formPanel.add(usernameLabel);
+formPanel.add(usernameField);
+
+formPanel.add(passwordLabel);
+formPanel.add(passwordField);
 
         // Add buttons
         formPanel.add(registerButton);
@@ -161,4 +197,13 @@ public class RegisterFrame extends JFrame {
             dispose();
         });
     }
+        // Reusable button styling method
+private void styleButton(JButton button, Color buttonColor) {
+    button.setBackground(buttonColor);
+    button.setForeground(BACKGROUND);
+    button.setFont(new Font("Arial", Font.BOLD, 14));
+    button.setFocusPainted(false);
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+}
+    
 }

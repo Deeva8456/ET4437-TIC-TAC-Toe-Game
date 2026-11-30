@@ -8,6 +8,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class LeaderboardFrame extends JFrame {
+    // Theme colours
+private static final Color BACKGROUND = Color.decode("#1E2430");
+private static final Color X_COLOR = Color.decode("#4FC3F7");
+private static final Color O_COLOR = Color.decode("#FF8A65");
+private static final Color BACKGROUND_CELL = Color.decode("#2B3242");
+private static final Color DIMMED_CELL = Color.decode("#3C465C");
+private static final Color TEXT = Color.decode("#E2E8F0");
 
     private JTable leaderboardTable;
     private DefaultTableModel tableModel;
@@ -20,6 +27,7 @@ public class LeaderboardFrame extends JFrame {
         setLocationRelativeTo(null);
 
         JPanel panel = new JPanel(new BorderLayout(10, 20));
+        panel.setBackground(BACKGROUND);
         panel.setBorder(new EmptyBorder(20, 20, 20, 20));
 
         JLabel title = new JLabel(
@@ -27,6 +35,7 @@ public class LeaderboardFrame extends JFrame {
             SwingConstants.CENTER
         );
         title.setFont(new Font("Arial", Font.BOLD, 24));
+        title.setForeground(X_COLOR);
 
         String[] columns = {
             "Username",
@@ -44,12 +53,27 @@ public class LeaderboardFrame extends JFrame {
 
         leaderboardTable = new JTable(tableModel);
         leaderboardTable.setRowHeight(30);
+        leaderboardTable.setBackground(BACKGROUND_CELL);
+        leaderboardTable.setForeground(TEXT);
+        leaderboardTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        leaderboardTable.setGridColor(DIMMED_CELL);
+        leaderboardTable.getTableHeader().setBackground(DIMMED_CELL);
+        leaderboardTable.getTableHeader().setForeground(TEXT);
+        leaderboardTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
         leaderboardTable.setAutoCreateRowSorter(true);
 
         JScrollPane scrollPane =
             new JScrollPane(leaderboardTable);
+            scrollPane.setBackground(BACKGROUND);
+            scrollPane.getViewport().setBackground(BACKGROUND_CELL);
 
         JButton closeButton = new JButton("Close");
+        closeButton.setBackground(O_COLOR);
+        closeButton.setForeground(BACKGROUND);
+        closeButton.setFont(new Font("Arial", Font.BOLD, 14));
+        closeButton.setFocusPainted(false);
+        closeButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        closeButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         closeButton.addActionListener(e -> dispose());
 
         panel.add(title, BorderLayout.NORTH);

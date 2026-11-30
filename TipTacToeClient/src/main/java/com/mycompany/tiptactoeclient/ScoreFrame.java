@@ -5,6 +5,13 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class ScoreFrame extends JFrame {
+    // Theme colours
+private static final Color BACKGROUND = Color.decode("#1E2430");
+private static final Color X_COLOR = Color.decode("#4FC3F7");
+private static final Color O_COLOR = Color.decode("#FF8A65");
+private static final Color BACKGROUND_CELL = Color.decode("#2B3242");
+private static final Color DIMMED_CELL = Color.decode("#3C465C");
+private static final Color TEXT = Color.decode("#E2E8F0");
 
     private JLabel winsLabel;
     private JLabel lossesLabel;
@@ -19,25 +26,38 @@ public class ScoreFrame extends JFrame {
 
         JPanel panel = new JPanel(new BorderLayout(10, 20));
         panel.setBorder(new EmptyBorder(20, 30, 20, 30));
+        panel.setBackground(BACKGROUND);
+      
 
         JLabel title = new JLabel(
             "My Scoreboard",
             SwingConstants.CENTER
         );
         title.setFont(new Font("Arial", Font.BOLD, 24));
-
+        title.setForeground(X_COLOR);
         JLabel playerLabel = new JLabel(
             "Player: " + username,
             SwingConstants.CENTER
         );
+        playerLabel.setForeground(TEXT);
+        playerLabel.setFont(new Font("Arial", Font.BOLD, 16));
 
         winsLabel = new JLabel("Wins: 0");
         lossesLabel = new JLabel("Losses: 0");
         drawsLabel = new JLabel("Draws: 0");
+        winsLabel.setForeground(X_COLOR);
+        lossesLabel.setForeground(O_COLOR);
+        drawsLabel.setForeground(TEXT);
+        
+        winsLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        lossesLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        drawsLabel.setFont(new Font("Arial", Font.BOLD, 18));
 
         JPanel statsPanel = new JPanel(
             new GridLayout(4, 1, 10, 10)
         );
+        statsPanel.setBackground(BACKGROUND);
+        statsPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
         statsPanel.add(playerLabel);
         statsPanel.add(winsLabel);
@@ -45,7 +65,13 @@ public class ScoreFrame extends JFrame {
         statsPanel.add(drawsLabel);
 
         JButton closeButton = new JButton("Close");
+        closeButton.setBackground(O_COLOR);
+        closeButton.setForeground(BACKGROUND);
+        closeButton.setFont(new Font("Arial", Font.BOLD, 14));
+        closeButton.setFocusPainted(false);
+        closeButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         closeButton.addActionListener(e -> dispose());
+        closeButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
 
         panel.add(title, BorderLayout.NORTH);
         panel.add(statsPanel, BorderLayout.CENTER);

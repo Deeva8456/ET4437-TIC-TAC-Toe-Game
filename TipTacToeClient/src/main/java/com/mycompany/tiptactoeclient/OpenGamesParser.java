@@ -13,17 +13,18 @@ import javax.swing.table.DefaultTableModel;
 public class OpenGamesParser {
     
     public static void populateTable(String result, DefaultTableModel tableModel){
-    tableModel.setRowCount(0);
-    
+        //clear the existing table rows
+        tableModel.setRowCount(0);
+    //check if theres any available games
     if(result == null||result.isBlank()||result.equals("error no games")){return;}
     if(result.startsWith("error")){throw new IllegalStateException(result);}
-    
+    //seperate each game into a row
     String[] games = result.split("\\R");
     
     for(String game:games){
-    
+    //seperate the game ID, username and timestamp
         String[] details = game.split(",",3);
-        
+        //add valid name
         if (details.length == 3){
         tableModel.addRow(details);
         }

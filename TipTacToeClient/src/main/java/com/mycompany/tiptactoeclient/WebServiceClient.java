@@ -6,21 +6,21 @@ package com.mycompany.tiptactoeclient;
 
 import com.tttws.TicTacToeWS;
 import com.tttws.TicTacToeWebService;
-
+//handles communcation with soap service
 public class WebServiceClient{
     
 private final TicTacToeWebService service;
 private final TicTacToeWS proxy;
-
+//initialise web service connection
 public WebServiceClient(){
 service = new TicTacToeWebService();
 proxy = service.getTicTacToeWSPort();
 }
-
+// log in an existing user
 public synchronized int login(String username, String password){
     return proxy.login(username, password);
 }
-
+//register new user
 public synchronized String register(String username, String password, String name, String surname){
     return proxy.register(username, password, name, surname);
 }

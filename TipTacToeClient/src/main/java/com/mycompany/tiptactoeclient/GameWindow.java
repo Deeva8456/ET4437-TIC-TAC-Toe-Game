@@ -1,9 +1,5 @@
 package com.mycompany.tiptactoeclient;
 
-/*
- * Person 3's part - the game board window and all the gameplay logic.
- */
-
 import com.tttws.TicTacToeWS;
 import com.tttws.TicTacToeWebService;
 import java.awt.*;
